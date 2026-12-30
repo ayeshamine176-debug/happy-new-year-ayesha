@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Ayesha 🤍</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#050510;color:#fff;overflow-x:hidden;min-height:100vh}
+canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.smoke{position:fixed;border-radius:50%;filter:blur(45px);opacity:.5;z-index:1;pointer-events:none;animation:fly 10s linear infinite}
+@keyframes fly{0%{transform:translateY(110vh) translateX(0) scale(1)}50%{transform:translateY(40vh) translateX(60px) scale(1.6)}100%{transform:translateY(-35vh) translateX(140px) scale(2.3)}}
+.star{position:fixed;background:#fff;border-radius:50%;z-index:1;animation:twinkle 1.5s infinite alternate;pointer-events:none}
+@keyframes twinkle{from{opacity:.2}to{opacity:1}}
+#lock{position:relative;z-index:5;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#main{position:relative;z-index:5;display:none;flex-direction:column;align-items:center;text-align:center;padding:45px 18px 70px}
+h1{font-size:44px;line-height:1.2;text-shadow:0 0 25px #ff4ecd,0 0 50px #7b2cff}
+h2{font-size:27px;margin:14px 0;color:#ffe66d;text-shadow:0 0 20px gold}
+h3{font-size:22px;margin:10px 0;color:#ffb3e2}
+p{font-size:18px;line-height:1.8;max-width:640px;margin:12px auto;color:#f6f6ff}
+.card{background:rgba(255,255,255,.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);border-radius:26px;padding:28px 22px;width:100%;max-width:640px;box-shadow:0 0 40px rgba(255,78,205,.35);margin:18px 0}
+input{padding:15px 20px;border-radius:50px;border:none;outline:none;font-size:22px;text-align:center;letter-spacing:7px;width:230px;margin:20px 0}
+button{padding:14px 32px;border:none;border-radius:50px;background:linear-gradient(45deg,#ff4ecd,#7b2cff,#00c2ff);color:#fff;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 0 25px rgba(255,78,205,.8);margin:10px 5px}
+button:active{transform:scale(.96)}
+.heart{font-size:40px;animation:beat 1s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.28)}}
+.balloon{position:fixed;bottom:-120px;font-size:52px;z-index:2;pointer-events:none;animation:up 9s linear infinite}
+@keyframes up{to{transform:translateY(-125vh) rotate(22deg)}}
+#err{color:#ff8fa3;min-height:24px;margin-top:8px;font-size:16px}
+.year{font-size:70px;font-weight:900;letter-spacing:3px;background:linear-gradient(45deg,#ffe66d,#ff4ecd,#00c2ff,#7cfc00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,230,109,.75))}
+.letter{display:none;background:rgba(255,255,255,.16);border-radius:20px;padding:20px;margin-top:14px;line-height:1.8;font-size:17px}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}
+.small{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:18px;width:150px;font-size:16px;line-height:1.6}
+.flyHeart{position:fixed;bottom:20px;font-size:32px;z-index:9;pointer-events:none;animation:heartUp 3s ease-out forwards}
+@keyframes heartUp{to{transform:translateY(-85vh) rotate(30deg);opacity:0}}
+.count{font-size:20px;color:#ffe66d;font-weight:bold;margin:10px 0}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="lock">
+<div class="heart">🤍✨🎆</div>
+<h1>A Surprise<br>For Ayesha</h1>
+<p>Ye surprise sirf tumhare liye hai.<br>Code lagao aur andar aao,<br>tumhare liye boht kuch hai andar.</p>
+<input id="code" type="password" inputmode="numeric" placeholder="••••" maxlength="4">
+<button onclick="openSurprise()">Open Surprise ✨</button>
+<div id="err"></div>
+<p style="font-size:14px;opacity:.85">Hint: Code Afsheen se poochna parega 🤍</p>
+</div>
+
+<div id="main">
+<div class="year">2027</div>
+<h1>Happy New Year<br>Ayesha 🤍🎆</h1>
+<h2>✨ Naya Saal, Nayi Khushiyan ✨</h2>
+<div class="count" id="count"></div>
+<p>🎉🎆🤍💕🥰✨🎈</p>
+
+<div class="card">
+<h3>💌 My Dearest Ayesha 💌</h3>
+<p><b>Happy New Year meri pyaari dost.</b></p>
+<p>Allah kare ye naya saal tumhare liye sirf khushiyan le ke aaye. Tumhari har dua qabool ho, tum hamesha hansti muskurati raho, tumhe kabhi kisi cheez ki kami na ho.</p>
+<p>Jo dukh, jo pareshaniyan purane saal me thi, wo wahin reh jayen. Jo khwab tumne chup chaap dil me rakhe hain, wo is saal ek ek kar ke sach ho jayen.</p>
+<p>Tum boht khaas ho, boht pyaari ho, aur tumhari dosti mere liye boht qeemti hai. Main hamesha tumhare saath hun, chahe baat ho ya na ho, chahe online ho ya na ho.</p>
+</div>
+
+<div class="card">
+<h2>🤍 Meri Dua Tumhare Liye 🤍</h2>
+<p>Allah tumhe lambi, sehat wali aur khushiyon bhari zindagi de.</p>
+<p>Tumhare dil ko hamesha sukoon mile, tumhari aankhon me kabhi dukh ke aansu na aayen.</p>
+<p>Tum jahan jao, wahan izzat, pyaar, kamyabi aur khushiyan tumhara intezaar karen.</p>
+<p>Tumhare ghar walon ko bhi Allah hamesha khush aur sehatmand rakhe.</p>
+<p><b>✨ Ameen Summa Ameen ✨</b></p>
+</div>
+
+<div class="card">
+<h2>🌸 Tum Kyun Khaas Ho 🌸</h2>
+<div class="grid">
+<div class="small">🤍<br><b>Tumhari Muskurahat</b><br>Jo sab ko khush kar deti hai</div>
+<div class="small">💕<br><b>Tumhara Dil</b><br>Boht saaf aur boht pyaara</div>
+<div class="small">✨<br><b>Tumhari Baatein</b><br>Jo dil ko sukoon deti hain</div>
+<div class="small">🥰<br><b>Tumhari Dosti</b><br>Mere liye sab se qeemti</div>
+</div>
+</div>
+
+<div class="card">
+<h2>💌 3 Choti Chitthiyan 💌</h2>
+<p>Ek ek kar ke teeno kholo, teeno tumhare liye hain.</p>
+<button onclick="showLetter(1)">Pehli Chitthi 🤍</button>
+<div class="letter" id="l1">Ayesha, thank you meri zindagi me aane ke liye. Tum na hoti to meri boht si khushiyan adhoori reh jati. Happy New Year 💕</div>
+<button onclick="showLetter(2)">Dusri Chitthi 💕</button>
+<div class="letter" id="l2">Is naye saal me wada karo, tum apna khayal rakho gi, time pe khana khao gi, aur udaas ho to mujhe batao gi. Main hamesha sunun gi tumhe 🤍</div>
+<button onclick="showLetter(3)">Teesri Chitthi ✨</button>
+<div class="letter" id="l3">Ye saal tumhara saal hai Ayesha. Jo chaho gi wo mile ga In Sha Allah. Bas hansti rehna, tum hansti hui boht pyaari lagti ho 🥰</div>
+</div>
+
+<div class="card">
+<h2>🎆 Naye Saal Ki Wishes 🎆</h2>
+<p>✨ Khushiyan hamesha tumhare saath rahen</p>
+<p>✨ Kamyabi har qadam pe mile</p>
+<p>✨ Sehat hamesha achi rahe</p>
+<p>✨ Dil ko sukoon aur chain mile</p>
+<p>✨ Har dua qabool ho</p>
+<p>✨ Hamari dosti hamesha aise hi rahe</p>
+</div>
+
+<div class="card">
+<h2>🤍 Ek Choti Si Baat 🤍</h2>
+<p
